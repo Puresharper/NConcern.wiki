@@ -29,7 +29,7 @@ NConcern is based on code injection and advanced .net Framework novelties to all
 * [[Extensibility|Extensibility]]
 * [[Good Practice|Good Practice]]
 
-# More
+# Publication
 * NuGet Package : https://www.nuget.org/packages/NConcern/
 
 #FAQ
