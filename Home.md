@@ -15,9 +15,10 @@ NConcern is based on code injection and advanced .net Framework novelties to all
 * runtime lifecycle : aspect can be updated/created/removed at runtime
 
 # Roadmap
-* Around advice for IDisposable
+* Around advice for IDisposable (done)
 * Advice inlining in release configuration
 * Linq & Reflection advice inlining even in non release configuration
+* Async/Await support
 * ...
 
 # Guide
