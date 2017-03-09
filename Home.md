@@ -16,9 +16,8 @@ NConcern is based on code injection and advanced .net Framework novelties to all
 
 # Roadmap
 * Around advice for IDisposable (done)
-* Advice inlining in release configuration
-* Linq & Reflection advice inlining even in non release configuration
-* Async/Await support
+* Constructor interception (done)
+* Async/Await support 
 * ...
 
 # Guide
@@ -37,10 +36,12 @@ NConcern is based on code injection and advanced .net Framework novelties to all
 * **How this AOP Framework is different from the others?**
 Most of time developping cross-cutting source code required reflection and boxing to be done. NConcern offer a way to define it using Linq Expressions or ILGenerator because cross-cutting source code have to manage not statically known datas. No need factory and no need base class is the second exclusive feature that make the difference because interception is i not based on method overriding or ContextBoundObject.
 * **How fast is "low performance overhead"?**
-For real there is no overhead when Linq Expressions or ILGenerator are used. Basic advice introduce a light overhead caused by boxing and arguments array creation. However, MethofInfo is not prepared if capture in not required in lambda expression.
+For real there is no overhead when Linq Expressions or ILGenerator are used. Basic advice introduce a light overhead caused by boxing and arguments array creation. However, MethodInfo is not prepared if capture in not required in lambda expression.
 * **Why I have to use DebuggableAttribute?**
 Interception is based on method swaping and cannot be applied when JIT or compiler optimize a call by inlining. The DebuggableAttribute is an acceptable way to disable inlining without being to much intrusive. You are free to do it by another way but keep in mind that only non virtual methods can be inlined.
 * **Can I add multiple aspect for same taget? if yes how can I control priority?**
 Yes you can. Priority is defined by the order of weaving. It can be reorganized by calling Aspect.Release(...)/Aspect.Weave(...) and you can check the whole aspects mapping by calling Aspect.Lookup(...)
 * **Is an attribute required to identify a mehod to weave?**
 No you can identify a method by the way you want. There is a Aspect.Weave(...) overload that take a Func<MethodInfo, bool> to select methods.
+* **Can I intercept constructor? If yes, how do I implement it?**
+Constructor interception is supported and is treated like another method with declaring type as first argument and void for return type.
