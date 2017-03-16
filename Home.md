@@ -15,10 +15,12 @@ NConcern is based on code injection and advanced .net Framework novelties to all
 * runtime lifecycle : aspect can be updated/created/removed at runtime
 
 # Roadmap
-* Around advice for IDisposable (done)
-* Constructor interception (done)
-* Async/Await support 
-* ...
+### CNeptune is prioritize because it will be a requirement for NConcern and will fix all known issues and bring features
+* Interception for generic methods
+* Late bound methods
+* Module construction trigger
+* Class constructor trigger
+* External virtual methods dispatch
 
 # Guide
 * [[Basics|Basics]]
